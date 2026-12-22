@@ -21,7 +21,7 @@ const beforeAfter = {
     "Create local account · curl fails · figure out which service is down",
   ],
   after: [
-    "Run `npx @sinecycle/growalfred@latest`",
+    "Run `npx @internal/alfred@latest`",
     "Pick a workspace name. Alfred handles the rest.",
     "Interrupt at any point. Re-run. Resumes from the last completed step.",
   ],
@@ -67,7 +67,7 @@ const themeNotes = [
 ];
 ---
 
-<Layout title="GrowAlfred · case study · Yathavan Gomathi">
+<Layout title="Alfred · case study · Yathavan Gomathi">
   <TopBar />
 
   <main class="case">
@@ -77,7 +77,7 @@ const themeNotes = [
       </a>
       <span class="case-crumb">
         <span class="crumb-num">case-study</span>
-        <span class="crumb-name">growalfred</span>
+        <span class="crumb-name">alfred</span>
       </span>
     </nav>
 
@@ -85,9 +85,9 @@ const themeNotes = [
       <p class="hero-eyebrow">
         <span class="eyebrow-tag">closed-source</span>
         <span class="eyebrow-sep" aria-hidden="true">·</span>
-        <span class="eyebrow-meta">built at growfin · cli · solo</span>
+        <span class="eyebrow-meta">internal tool · cli · solo</span>
       </p>
-      <h1 class="hero-title">GrowAlfred</h1>
+      <h1 class="hero-title">Alfred</h1>
       <p class="hero-tagline">
         A CLI that takes a new engineer from a clean laptop to a running local
         environment in one command. State-tracked, auto-resumable, with diagnostics
@@ -114,7 +114,7 @@ const themeNotes = [
         <h2 class="block-title" id="problem-h">The pain</h2>
       </header>
       <p class="block-lede">
-        Onboarding a new Growfin engineer to local dev took two to three days.
+        Onboarding a new engineer to local dev took two to three days.
         Eight separate setup phases — each with its own failure modes, each
         documented across three Confluence pages and a Slack thread from 2023.
         Most steps depended on services from earlier steps being up. One missing
@@ -155,10 +155,10 @@ const themeNotes = [
         Restarting the CLI skips completed steps without asking.
       </p>
 
-      <pre class="snippet"><code>{`// ~/Desktop/growfin-batcave/.alfred-state.json
+      <pre class="snippet"><code>{`// ~/Desktop/batcave/.alfred-state.json
 {
   "version": "1.0.0",
-  "workspace": "/Users/you/Desktop/growfin-batcave",
+  "workspace": "/Users/you/Desktop/batcave",
   "steps": {
     "repos_cloned":              { "completed": true, "count": 10,
                                    "completedAt": "2026-01-28T05:27:06Z" },
@@ -250,7 +250,7 @@ const themeNotes = [
       </header>
       <p class="block-lede">
         Alfred ships as a private package on <code>npm.pkg.github.com</code> under the
-        <code>@sinecycle</code> scope — same registry the rest of the platform publishes
+        <code>@internal</code> scope — same registry the rest of the platform publishes
         to. Installation requires GitHub authentication with <code>read:packages</code>
         scope. The flow is documented end-to-end so a new engineer hits "401" exactly
         once before they know the fix.
@@ -268,8 +268,8 @@ brew install gh
 # 2. auth with the read:packages scope
 gh auth login -s read:packages
 
-# 3. point npm at the github registry for @sinecycle
-npm config set @sinecycle:registry https://npm.pkg.github.com
+# 3. point npm at the github registry for @internal
+npm config set @internal:registry https://npm.pkg.github.com
 npm config set //npm.pkg.github.com/:_authToken $(gh auth token)`}</code></pre>
         </article>
 
@@ -279,10 +279,10 @@ npm config set //npm.pkg.github.com/:_authToken $(gh auth token)`}</code></pre>
             <span class="cmd-meta">no install · npx fetches latest</span>
           </header>
           <pre class="cmd-snippet"><code>{`# onboarding wizard
-npx @sinecycle/growalfred@latest
+npx @internal/alfred@latest
 
 # help · commands per repo · setup reference
-npx @sinecycle/growalfred@latest help`}</code></pre>
+npx @internal/alfred@latest help`}</code></pre>
         </article>
 
         <article class="cmd cmd-troubleshoot">
@@ -341,7 +341,7 @@ npm config set //npm.pkg.github.com/:_authToken $(gh auth token)`}</code></pre>
         </li>
         <li class="tech">
           <span class="tech-cat">distribution</span>
-          <span class="tech-items">GitHub Packages · <code>@sinecycle</code> scope · <code>npx</code> install</span>
+          <span class="tech-items">GitHub Packages · <code>@internal</code> scope · <code>npx</code> install</span>
         </li>
         <li class="tech">
           <span class="tech-cat">tooling</span>

@@ -5,48 +5,48 @@ import TopBar from "~/components/TopBar.astro";
 const stats = [
   { label: "current version", value: "2.0.43" },
   { label: "packages", value: "6", note: "monorepo" },
-  { label: "components", value: "48", note: "in growcomponents alone" },
+  { label: "components", value: "48", note: "in the design system alone" },
   { label: "arc", value: "2", unit: "years", note: "maintained · active" },
 ];
 
 const packages = [
   {
-    name: "@sinecycle/growcomponents",
+    name: "@internal/components",
     v: "2.0.43",
     role: "Design system",
     detail:
       "Forty-eight React components — buttons, tables, drawers, forms, modals, popovers, charts. Themable via theme-provider, all strongly typed.",
   },
   {
-    name: "@sinecycle/growicons",
+    name: "@internal/icons",
     v: "1.0.16",
     role: "Icon library",
     detail:
       "Independently versioned icon set. Sixteen minor versions means it iterated alongside the design system without coupling release cycles.",
   },
   {
-    name: "@sinecycle/growalfred",
+    name: "@internal/alfred",
     v: "1.0.1",
     role: "CLI · onboarding",
     detail:
-      "Clack-prompt CLI that brings a new Growfin engineer from zero to local dev in one command. State-tracked, auto-resume, Docker auto-start, port-conflict detection.",
+      "Clack-prompt CLI that brings a new engineer from zero to local dev in one command. State-tracked, auto-resume, Docker auto-start, port-conflict detection.",
   },
   {
-    name: "@sinecycle/growtesting",
+    name: "@internal/testing",
     v: "1.0.1",
     role: "Test infrastructure",
     detail:
       "Centralized Vitest config and testing utilities shared across the monorepo. One source of truth for what 'green' means.",
   },
   {
-    name: "@sinecycle/growsdk",
+    name: "@internal/sdk",
     v: "0.1.0",
     role: "SDK · in flight",
     detail:
       "Client SDK exposing primitives for consumers of the platform. Early development.",
   },
   {
-    name: "@sinecycle/growrte",
+    name: "@internal/rte",
     v: "—",
     role: "Rich text editor",
     detail:
@@ -73,7 +73,7 @@ const tableFeatures = [
 ];
 ---
 
-<Layout title="GrowComponents · case study · Yathavan Gomathi">
+<Layout title="Components · case study · Yathavan Gomathi">
   <TopBar />
 
   <main class="case">
@@ -83,7 +83,7 @@ const tableFeatures = [
       </a>
       <span class="case-crumb">
         <span class="crumb-num">case-study</span>
-        <span class="crumb-name">growcomponents</span>
+        <span class="crumb-name">components</span>
       </span>
     </nav>
 
@@ -91,11 +91,11 @@ const tableFeatures = [
       <p class="hero-eyebrow">
         <span class="eyebrow-tag">closed-source</span>
         <span class="eyebrow-sep" aria-hidden="true">·</span>
-        <span class="eyebrow-meta">built at growfin · 2 years · maintained</span>
+        <span class="eyebrow-meta">internal · 2 years · maintained</span>
       </p>
-      <h1 class="hero-title">GrowComponents</h1>
+      <h1 class="hero-title">Components</h1>
       <p class="hero-tagline">
-        The internal design system at Growfin — six packages, forty-eight components,
+        The internal design system at a fintech SaaS company — six packages, forty-eight components,
         and a flagship data table that quietly powers every product surface.
       </p>
     </header>
@@ -119,9 +119,9 @@ const tableFeatures = [
         <h2 class="block-title" id="platform-h">The platform</h2>
       </header>
       <p class="block-lede">
-        GrowComponents isn't a component library — it's a six-package platform under
-        the <code>@sinecycle</code> scope, published to GitHub Packages, consumed by every
-        Growfin product surface. Each package owns a release cycle.
+        This isn't a component library — it's a six-package platform under
+        the <code>@internal</code> scope, published to GitHub Packages, consumed by every
+        product surface. Each package owns a release cycle.
       </p>
 
       <div class="pkgs">
@@ -142,7 +142,7 @@ const tableFeatures = [
     <section class="block" aria-labelledby="scope-h">
       <header class="block-head">
         <span class="block-num">02</span>
-        <h2 class="block-title" id="scope-h">Scope of growcomponents</h2>
+        <h2 class="block-title" id="scope-h">Scope of components</h2>
       </header>
       <p class="block-lede">
         Forty-eight components, organized by usage pattern rather than alphabet.
@@ -168,14 +168,14 @@ const tableFeatures = [
       <header class="block-head">
         <span class="block-num">03</span>
         <h2 class="block-title" id="table-h">
-          GrowTable — the flagship
+          Table — the flagship
         </h2>
       </header>
 
       <p class="block-lede">
-        Every surface in Growfin that lists data — invoices, customers, disputes, payments,
-        approvals — runs through one component. GrowTable wraps <code>ag-grid-community</code>
-        with a Growfin-shaped API: opinionated defaults, typed columns, persistent state,
+        Every surface in the product that lists data — invoices, customers, disputes, payments,
+        approvals — runs through one component. Table wraps <code>ag-grid-community</code>
+        with a product-shaped API: opinionated defaults, typed columns, persistent state,
         slot-based cell renderers, bulk actions, an integrated column-customization drawer.
       </p>
 
@@ -189,7 +189,7 @@ const tableFeatures = [
       </div>
 
       <pre class="snippet"><code>{`// Consumer-facing API — strongly typed end to end
-<GrowTable<Invoice>
+<Table<Invoice>
   gridProps={{ rowData: invoices, columnDefs }}
   tablePaginationProps={{ total, pageSize: 50, handlePageChange }}
   bulkActionComponents={[<MarkPaid />, <Export />]}
@@ -208,9 +208,9 @@ const tableFeatures = [
       </header>
 
       <p class="block-lede">
-        GrowComponents grew over two years. I authored the architecture, the base
+        The design system grew over two years. I authored the architecture, the base
         components — button, modal, drawer, popover, tooltip, typography, form
-        primitives — and the flagship GrowTable. As the library matured, junior
+        primitives — and the flagship Table. As the library matured, junior
         engineers on the team contributed feature components on top of those
         primitives. What shipped is larger than any one author could have built alone.
       </p>
@@ -218,7 +218,7 @@ const tableFeatures = [
       <div class="authorship-grid">
         <div class="auth-col">
           <h3 class="auth-name">foundation</h3>
-          <p class="auth-detail">monorepo architecture · build pipeline · base components · theme system · GrowTable · publishing workflow</p>
+          <p class="auth-detail">monorepo architecture · build pipeline · base components · theme system · Table · publishing workflow</p>
           <p class="auth-meta">authored by me</p>
         </div>
         <div class="auth-col">
@@ -258,11 +258,11 @@ const tableFeatures = [
         </li>
         <li class="tech">
           <span class="tech-cat">distribution</span>
-          <span class="tech-items">GitHub Packages · <code>@sinecycle</code> scope · semantic versioning</span>
+          <span class="tech-items">GitHub Packages · <code>@internal</code> scope · semantic versioning</span>
         </li>
         <li class="tech">
           <span class="tech-cat">testing</span>
-          <span class="tech-items">Vitest via shared <code>@sinecycle/growtesting</code> config</span>
+          <span class="tech-items">Vitest via shared <code>@internal/testing</code> config</span>
         </li>
         <li class="tech">
           <span class="tech-cat">ci</span>
@@ -592,7 +592,7 @@ const tableFeatures = [
     border-radius: var(--radius-s);
   }
 
-  /* ─── GrowTable flagship ──────────────────────── */
+  /* ─── Table flagship ──────────────────────── */
 
   .block-flagship .block-head {
     border-bottom-color: rgb(232 163 61 / 0.3);
